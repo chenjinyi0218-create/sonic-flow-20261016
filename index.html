@@ -4707,7 +4707,7 @@
 
   <audio id="userAudio" loop preload="auto"></audio>
 
-  <script src="assets/idle-showcase.js?v=original-intro"></script>
+  <script src="assets/idle-showcase.js"></script>
   <script>
 
     const pageBgVideo = document.getElementById("pageBgVideo");
@@ -6082,7 +6082,6 @@
     }
 
     const idleShowcase = createIdleShowcase({
-      onCycleIntro: returnToIntroAfterInactivity,
       onStart() {
         clearTimeout(inactivityTimer);
         stopExperience();
@@ -6101,19 +6100,7 @@
     });
 
     function returnToIntroAfterInactivity() {
-      clearTimeout(inactivityTimer);
-      idleShowcase.stop(false);
-      stopExperience();
-      history = [];
-      appState.scene = appState.level = appState.sound = appState.soundGroup = null;
-      goTo("home", false);
-      introTransitionStarted = false;
-      logoIntro.style.display = "";
-      logoIntro.classList.remove("is-hidden", "is-transitioning");
-      document.body.classList.add("intro-active");
-      introVideo.pause();
-      introVideo.currentTime = 0;
-      startIntroBgm();
+      idleShowcase.start();
     }
 
     function registerUserActivity(event) {
@@ -6145,14 +6132,8 @@
     });
     if (introSoundPrompt) introSoundPrompt.addEventListener("click", unlockIntroSound);
 
-    // Preserve the original intro, its start button and its transition.
-    // Only continue to the reel when the full intro finishes untouched.
-    introVideo.addEventListener("ended", () => {
-      if (document.body.classList.contains("intro-active") && !introTransitionStarted) {
-        idleShowcase.start(1);
-      }
-    });
-    startIntroBgm();
+    // Start the exhibition reel immediately, and return to it after inactivity.
+    idleShowcase.start();
 
   </script>
 </body>
