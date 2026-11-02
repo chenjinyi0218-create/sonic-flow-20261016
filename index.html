@@ -4707,6 +4707,7 @@
 
   <audio id="userAudio" loop preload="auto"></audio>
 
+  <script src="assets/idle-showcase.js"></script>
   <script>
 
     const pageBgVideo = document.getElementById("pageBgVideo");
@@ -6080,48 +6081,36 @@
       inactivityTimer = setTimeout(returnToIntroAfterInactivity, INACTIVITY_DELAY);
     }
 
-    function returnToIntroAfterInactivity() {
-      clearTimeout(inactivityTimer);
-      inactivityTimer = null;
-
-      stopExperience();
-      history = [];
-      appState.scene = null;
-      appState.level = null;
-      appState.sound = null;
-      appState.soundGroup = null;
-      goTo("home", false);
-
-      introTransitionStarted = false;
-      introBgmOn = true;
-      introSoundUnlocked = true;
-
-      if (introBgmToggle) {
-        introBgmToggle.textContent = "배경음 켜짐";
-        introBgmToggle.classList.add("is-on");
-      }
-      if (introSoundPrompt) introSoundPrompt.classList.add("hide");
-
-      if (logoIntro) {
-        logoIntro.style.display = "";
-        logoIntro.classList.remove("is-hidden", "is-transitioning");
-      }
-      document.body.classList.add("intro-active");
-
-      if (introVideo) {
+    const idleShowcase = createIdleShowcase({
+      onStart() {
+        clearTimeout(inactivityTimer);
+        stopExperience();
+        history = [];
+        appState.scene = appState.level = appState.sound = appState.soundGroup = null;
+        goTo("home", false);
+        introTransitionStarted = true;
         introVideo.pause();
-        introVideo.currentTime = 0;
-        introVideo.volume = 0.68;
-        startIntroBgm();
+        logoIntro.style.display = "none";
+        document.body.classList.remove("intro-active");
+      },
+      onExit() {
+        goTo("home", false);
+        armInactivityTimer();
       }
+    });
+
+    function returnToIntroAfterInactivity() {
+      idleShowcase.start();
     }
 
-    function registerUserActivity() {
-      if (!document.body.classList.contains("intro-active")) armInactivityTimer();
+    function registerUserActivity(event) {
+      if (["pointerdown", "touchstart", "keydown"].includes(event.type)) idleShowcase.noteGesture();
+      if (idleShowcase.isActive()) idleShowcase.stop();
+      armInactivityTimer();
     }
 
     ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "scroll"].forEach((eventName) => {
-      window.addEventListener(eventName, registerUserActivity, { passive: true });
+      window.addEventListener(eventName, registerUserActivity, { passive: true, capture: true });
     });
 
     async function autoUnlockIntroSound() {
@@ -6143,11 +6132,8 @@
     });
     if (introSoundPrompt) introSoundPrompt.addEventListener("click", unlockIntroSound);
 
-    if (introVideo) {
-      // Prefer audible autoplay; fall back gracefully when the browser blocks it.
-      if (introSoundPrompt) introSoundPrompt.classList.add("hide");
-      startIntroBgm();
-    }
+    // Start the exhibition reel immediately, and return to it after inactivity.
+    idleShowcase.start();
 
   </script>
 </body>
