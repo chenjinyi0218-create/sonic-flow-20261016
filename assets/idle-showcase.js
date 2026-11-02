@@ -1,5 +1,5 @@
 /* Exhibition playback; normal interaction is owned by the existing page. */
-window.createIdleShowcase = function ({ onStart, onExit }) {
+window.createIdleShowcase = function ({ onStart, onExit, onCycleIntro }) {
   const entries = [
     ["SONIC FLOW", "intro-logo-clean-white.mp4"],
     ["비 소리", "rain/touchdesigner-particle-rain-60fps.mp4"],
@@ -63,6 +63,11 @@ window.createIdleShowcase = function ({ onStart, onExit }) {
   function advance() {
     if (!active) return;
     index = (index + 1) % entries.length;
+    if (index === 0 && onCycleIntro) {
+      stop(false);
+      onCycleIntro();
+      return;
+    }
     playEntry();
   }
   function scheduleSkip() {
@@ -70,10 +75,10 @@ window.createIdleShowcase = function ({ onStart, onExit }) {
     clearTimeout(skipTimer);
     skipTimer = setTimeout(advance, 1000);
   }
-  function start() {
+  function start(startIndex = 0) {
     if (active) return;
     active = true;
-    index = 0;
+    index = startIndex;
     onStart();
     overlay.hidden = false;
     playEntry();
@@ -81,7 +86,7 @@ window.createIdleShowcase = function ({ onStart, onExit }) {
       if (!document.hidden && Date.now() - lastProgress > 20000) advance();
     }, 5000);
   }
-  function stop() {
+  function stop(notify = true) {
     if (!active) return;
     active = false;
     ++revision;
@@ -94,11 +99,11 @@ window.createIdleShowcase = function ({ onStart, onExit }) {
     video.load();
     audio.load();
     overlay.hidden = true;
-    onExit();
+    if (notify) onExit();
   }
   video.addEventListener("ended", advance);
   video.addEventListener("error", scheduleSkip);
   video.addEventListener("timeupdate", () => { lastProgress = Date.now(); });
-  button.addEventListener("click", stop);
+  button.addEventListener("click", () => stop());
   return { start, stop, isActive: () => active, noteGesture: () => { gesture = true; } };
 };
