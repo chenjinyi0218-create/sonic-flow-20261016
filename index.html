@@ -3141,7 +3141,7 @@
       backdrop-filter: none !important;
     }
 
-    /* Confirmed stress-card refinement: compact solid icons, no indices or corner texture. */
+    /* Scene choices: compact marks, no indices or corner texture. */
     #scene .scene-index { display: none !important; }
 
     #scene .scene-card::after { display: none !important; }
@@ -3302,16 +3302,19 @@
     #scene .scene-custom-icon {
       width: 76px !important;
       height: 76px !important;
-      opacity: 1 !important;
+      opacity: .90 !important;
       filter: none !important;
-      transition: inherit !important;
+      transition: opacity .25s ease !important;
     }
 
     #scene .scene-card:hover .scene-icon,
     #scene .scene-card:focus-visible .scene-icon {
-      transform: scale(1.24) !important;
-      filter: drop-shadow(0 0 18px rgba(205,225,255,.26)) !important;
+      transform: scale(1.08) !important;
+      filter: drop-shadow(0 0 8px rgba(174,211,229,.18)) !important;
     }
+
+    #scene .scene-card:hover .scene-custom-icon,
+    #scene .scene-card:focus-visible .scene-custom-icon { opacity: 1 !important; }
 
     #scene .scene-name {
       width: 100% !important;
@@ -3352,7 +3355,7 @@
       }
     }
 
-    /* Scroll Morph Hero adaptation: preserve the approved icons and labels. */
+    /* Scene choice motion: preserve the labels and navigation. */
     #scene {
       --scene-foreground: rgba(250, 253, 255, .94);
       --scene-muted-foreground: rgba(226, 234, 249, .66);
@@ -3434,7 +3437,8 @@
     @media (prefers-reduced-motion: reduce) {
       #scene .scene-grid.morph-entering .scene-card { animation: none !important; }
       #scene .scene-card,
-      #scene .scene-icon { transition-duration: .01ms !important; }
+      #scene .scene-icon,
+      #scene .scene-custom-icon { transition-duration: .01ms !important; }
     }
 
     /* Stress level screen — same typography as the previous page, no cards. */
@@ -3787,7 +3791,7 @@
       left: 50%;
       top: 40%;
       transform: translate(-50%,-50%);
-      font-size: clamp(16px,1.45vw,25px);
+      font-size: clamp(12px, 1.05vw, 18px);
       font-weight: 500;
       letter-spacing: .01em;
       white-space: nowrap;
@@ -3803,7 +3807,7 @@
       grid-template-columns: .85fr 1fr 1.5fr;
       align-items: center;
       gap: 3vw;
-      font-size: clamp(14px,1.38vw,24px);
+      font-size: clamp(10px, .8vw, 14px);
       font-weight: 500;
       letter-spacing: .012em;
       text-shadow: 0 2px 18px rgba(0,0,0,.86);
@@ -3860,7 +3864,7 @@
       top: 3.5%;
       left: 50%;
       transform: translateX(-50%);
-      font-size: clamp(17px,1.7vw,29px);
+      font-size: clamp(12px, 1.05vw, 18px);
       font-weight: 500;
       letter-spacing: .018em;
       white-space: nowrap;
@@ -3875,7 +3879,7 @@
       grid-template-columns: .8fr 1.25fr 1fr;
       align-items: end;
       gap: 2.5vw;
-      font-size: clamp(13px,1.35vw,23px);
+      font-size: clamp(10px, .8vw, 14px);
       font-weight: 500;
       letter-spacing: .012em;
     }
@@ -3990,7 +3994,7 @@
       top: 3.5%;
       left: 50%;
       transform: translateX(-50%);
-      font-size: clamp(17px,1.7vw,29px);
+      font-size: clamp(12px, 1.05vw, 18px);
       font-weight: 500;
       letter-spacing: .018em;
       white-space: nowrap;
@@ -4005,7 +4009,7 @@
       grid-template-columns: .8fr 1.25fr 1fr;
       align-items: end;
       gap: 2.5vw;
-      font-size: clamp(13px,1.35vw,23px);
+      font-size: clamp(10px, .8vw, 14px);
       font-weight: 500;
       letter-spacing: .012em;
     }
@@ -4038,18 +4042,18 @@
     }
 
     @media (max-width: 760px) {
-      .keyboard-center-label { top: 40%; font-size: 14px; }
+      .keyboard-center-label { top: 40%; font-size: 12px; }
       .keyboard-meta-row {
         top: 60%;
         grid-template-columns: 1fr;
         gap: 8px;
-        font-size: 12px;
+        font-size: 10px;
       }
       .keyboard-meta-row span,
       .keyboard-meta-row span:nth-child(2),
       .keyboard-meta-row span:nth-child(3) { text-align: left; }
       .wave-center-label,
-      .generic-center-label { top: 3%; font-size: 14px; }
+      .generic-center-label { top: 3%; font-size: 12px; }
       .wave-meta-row,
       .generic-meta-row {
         left: 18px;
@@ -4057,7 +4061,7 @@
         bottom: 4%;
         grid-template-columns: 1fr;
         gap: 5px;
-        font-size: 11px;
+        font-size: 10px;
       }
       .wave-meta-row span,
       .generic-meta-row span,
@@ -4502,13 +4506,81 @@
       #sound-detail .detail-option:hover::after,
       #sound-detail .detail-option:focus-visible::after { width: calc(100% - 44px); }
     }
+  
+    /* TouchDesigner particle exports share one media clock with their original soundtracks. */
+    #tdParticleVideo { display: none; position: fixed; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; background: #000; z-index: 2; pointer-events: none; }
+    body.td-particle-active #tdParticleVideo { display: block; }
+    body.td-particle-active #visualCanvas { opacity: 0 !important; visibility: hidden !important; }
+    body.td-particle-active::after { opacity: 0 !important; }
+    #tdParticleControls { display: none; position: fixed; bottom: max(16px, env(safe-area-inset-bottom));
+      right: 24px; z-index: 32; }
+    body.td-particle-active #tdParticleControls { display: none; }
+    #tdParticleToggle { min-width: 100px; min-height: 44px; padding: 10px 22px;
+      color: #cad8df; background: rgba(13,27,35,.78); border: 1px solid rgba(170,195,208,.32);
+      border-radius: 24px; font: inherit; cursor: pointer; backdrop-filter: blur(14px); }
+    #tdParticleToggle:focus-visible { outline: 2px solid #b3cbd4; outline-offset: 4px; }
+
+
+    /* Keep keyboard labels clear of the TouchDesigner keycaps. */
+    body.keyboard-experience.td-particle-active .keyboard-center-label {
+      top: max(22px, 3.5vh); transform: translateX(-50%);
+      font-size: clamp(12px, 1.05vw, 18px);
+    }
+    body.keyboard-experience.td-particle-active .keyboard-meta-row {
+      top: auto; bottom: max(78px, 6vh);
+      font-size: clamp(10px, .8vw, 14px);
+    }
+    @media (max-width: 760px) {
+      body.keyboard-experience.td-particle-active .keyboard-center-label {
+        top: 80px; max-width: calc(100vw - 40px); white-space: normal; text-align: center;
+      }
+      body.keyboard-experience.td-particle-active .keyboard-meta-row {
+        bottom: 84px; gap: 8px; font-size: 10px;
+      }
+    }
+
+
+    body.lofi-experience.td-particle-active .generic-meta-row,
+    body.rhythmic-experience.td-particle-active .generic-meta-row,
+    body.forest-experience.td-particle-active .generic-meta-row,
+    body.ambient-experience.td-particle-active .generic-meta-row { bottom: max(78px, 6vh); }
+    @media (max-width: 760px) {
+      body.lofi-experience.td-particle-active .generic-center-label,
+      body.rhythmic-experience.td-particle-active .generic-center-label,
+      body.forest-experience.td-particle-active .generic-center-label,
+    body.ambient-experience.td-particle-active .generic-center-label {
+        top: 80px; max-width: calc(100vw - 40px); white-space: normal; text-align: center;
+      }
+      body.lofi-experience.td-particle-active .generic-meta-row,
+      body.rhythmic-experience.td-particle-active .generic-meta-row,
+      body.forest-experience.td-particle-active .generic-meta-row,
+    body.ambient-experience.td-particle-active .generic-meta-row { bottom: 84px; }
+    }
+
+
+    body.wind-experience.td-particle-active { background: #000 !important; }
+    body.wind-experience.td-particle-active #tdParticleVideo,
+    body.lofi-experience.td-particle-active #tdParticleVideo,
+    body.rhythmic-experience.td-particle-active #tdParticleVideo,
+    body.forest-experience.td-particle-active #tdParticleVideo,
+    body.ambient-experience.td-particle-active #tdParticleVideo { object-fit: cover; }
+    body.wind-experience.td-particle-active .generic-meta-row { bottom: max(78px, 6vh); }
+    @media (max-width: 760px) {
+      body.wind-experience.td-particle-active .generic-center-label {
+        top: 80px; max-width: calc(100vw - 40px); white-space: normal; text-align: center;
+      }
+      body.wind-experience.td-particle-active .generic-meta-row { bottom: 84px; }
+    }
+
   </style>
+  <link rel="stylesheet" href="assets/selection-layout.css">
 </head>
 
 <body class="intro-active">
   <section class="logo-intro" id="logoIntro" aria-label="Sonic Flow video intro">
-    <video class="intro-video" id="introVideo" src="intro-logo-animation-with-audio.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
-    <img class="intro-transition-logo" src="sflogo.svg" alt="" aria-hidden="true">
+    <video class="intro-video" id="introVideo" src="assets/intro-logo-clean-white.mp4" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+    <img class="intro-transition-logo" src="assets/sflogo.svg" alt="" aria-hidden="true">
     <div class="intro-note">SONIC FLOW · INTRO</div>
     <button class="intro-sound-prompt" id="introSoundPrompt" type="button">
       사운드 켜기
@@ -4521,11 +4593,11 @@
   </section>
 
 
-  <video class="page-bg-video" id="pageBgVideo" src="flow-gradient-background.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" controlslist="nodownload noplaybackrate nofullscreen" disablepictureinpicture aria-hidden="true"></video>
+  <video class="page-bg-video" id="pageBgVideo" src="assets/flow-gradient-background.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" controlslist="nodownload noplaybackrate nofullscreen" disablepictureinpicture aria-hidden="true"></video>
   <canvas id="bgCanvas"></canvas>
   <canvas id="visualCanvas"></canvas>
 
-  <div class="logo"><img src="sflogo.svg" alt="Sonic Flow logo"></div>
+  <div class="logo"><img src="assets/sflogo.svg" alt="Sonic Flow logo"></div>
 
   <div class="top-actions">
     <button class="back-btn hidden" id="backBtn">이전</button>
@@ -4535,7 +4607,7 @@
     <section class="screen active" id="home">
       <div class="home-layout">
         <div class="home-card">
-          <img class="hero-logo" src="sflogo.svg" alt="Sonic Flow">
+          <img class="hero-logo" src="assets/sflogo.svg" alt="Sonic Flow">
           <p class="home-desc">소리의 결을 따라 흐르는 몰입형 시각 경험<br>호흡을 가다듬고 감각의 균형을 되찾아보세요.</p>
           <button class="start-btn" id="startBtn" type="button">
             <span>흐름 시작하기</span><span class="play-dot">▶</span>
@@ -4546,16 +4618,20 @@
 
     <section class="screen" id="scene">
       <div class="content">
-        <h2 class="page-title">지금 어떤 상황에 있나요?</h2>
-        <p class="page-sub">현재 가장 가깝게 느껴지는 스트레스 상황을 선택하세요. 선택에 따라 시각화의 색과 움직임이 달라집니다.</p>
+        <div class="selection-heading">
+          <h2 class="page-title">지금 어떤 상황에 <span class="selection-title-tail">있나요?</span></h2>
+          <p class="page-sub">현재 가장 가깝게 느껴지는 스트레스 상황을 선택하세요. 선택에 따라 시각화의 색과 움직임이 달라집니다.</p>
+        </div>
         <div class="scene-grid" id="sceneGrid"></div>
       </div>
     </section>
 
     <section class="screen" id="level">
       <div class="content level-content">
-        <h2 class="page-title">지금 어느 정도의 압박을 느끼고 있나요?</h2>
-        <p class="page-sub">화면을 좌우로 움직여 지금의 감각과 가장 가까운 지점을 찾아보세요.</p>
+        <div class="selection-heading">
+          <h2 class="page-title">지금 느끼는 압박은 <span class="selection-title-tail">어느 정도인가요?</span></h2>
+          <p class="page-sub">화면을 좌우로 움직여 지금의 감각과 가장 가까운 지점을 찾아보세요.</p>
+        </div>
         <div class="pressure-field" id="levelGrid" aria-label="스트레스 강도 선택 영역">
           <canvas id="pressureCanvas" aria-hidden="true"></canvas>
           <div class="pressure-readout" aria-live="polite">
@@ -4586,6 +4662,11 @@
     </section>
 
     <section class="screen" id="experience">
+      <video id="tdParticleVideo" src="assets/ocean/touchdesigner-balanced-blue-60fps.mp4"
+        poster="assets/ocean/poster.png" loop playsinline webkit-playsinline preload="metadata"
+        aria-label="소리와 함께 흐르는 파도 입자 영상"></video>
+      <div id="tdParticleControls" hidden aria-hidden="true"><button id="tdParticleToggle" type="button" aria-pressed="false">재생</button></div>
+
       <div class="visual-label" id="visualLabel">소리에 반응하는 시각화</div>
       <div class="experience-ui"></div>
       <div class="summary" id="summary"></div>
@@ -4598,19 +4679,19 @@
       </div>
       <input class="file-input" id="audioUpload" type="file" accept="audio/*">
       <div id="keyboardExperienceMeta" aria-hidden="true">
-        <div class="keyboard-center-label">키 입력 파동 · 소리 반응형</div>
+        <div class="keyboard-center-label">키 입력 리듬 · 입자 확산</div>
         <div class="keyboard-meta-row">
           <span id="keyboardLevelMeta">강도 · 낮은 강도</span>
           <span>소리 · 인공 소리</span>
-          <span>시각화 · 키 입력 파동 · 주파수 반응형</span>
+          <span>시각화 · 흩어지고 모이는 키 입자</span>
         </div>
       </div>
       <div id="waveExperienceMeta" aria-hidden="true">
-        <div class="wave-center-label">해류의 흐름 · 소리 반응형</div>
+        <div class="wave-center-label">해류의 흐름 · 파도의 리듬</div>
         <div class="wave-meta-row">
           <span id="waveLevelMeta">강도 · 낮은 강도</span>
           <span>소리 · 자연 소리 · 파도 소리</span>
-          <span>시각화 · 주파수 반응형</span>
+          <span>시각화 · 소리와 함께 흐르는 입자</span>
         </div>
       </div>
       <div id="genericExperienceMeta" aria-hidden="true">
@@ -4654,13 +4735,13 @@
     }
 
     const SCENE_ICONS = {
-      book: "scene-icons/01_Academic_Overload.png",
-      time: "scene-icons/02_Time_Pressure.png",
-      people: "scene-icons/03_Social_Comparison.png",
-      star: "scene-icons/04_Future_Uncertainty.png",
-      coin: "scene-icons/05_Financial_Pressure.png",
-      heart: "scene-icons/06_Interpersonal_Relationships.png",
-      spiral: "scene-icons/07_Self_Imposed_Pressure.png"
+      book: "assets/scene-icons/01_academic.svg",
+      time: "assets/scene-icons/02_time.svg",
+      people: "assets/scene-icons/03_comparison.svg",
+      star: "assets/scene-icons/04_future.svg",
+      coin: "assets/scene-icons/05_financial.svg",
+      heart: "assets/scene-icons/06_relationships.svg",
+      spiral: "assets/scene-icons/07_self.svg"
     };
 
     const SCENES = [
@@ -4681,21 +4762,22 @@
 
     
     const SOUND_GROUPS = [
-      { title:"자연 소리", icon:"sound-natural.svg", rgb:[130,190,255], options:[
-        {key:"rain", label:"비 소리", filename:"rain", visual:"비의 결", motion:.98, rgb:[118,174,216]},
+      { title:"자연 소리", icon:"assets/sound-natural.svg", rgb:[130,190,255], options:[
+        {key:"rain", label:"비 소리", filename:"rain", visual:"빗방울의 울림", motion:.98, rgb:[118,174,216]},
         {key:"waves", label:"파도 소리", filename:"waves", visual:"해류의 흐름", motion:1.16, rgb:[72,188,218]},
-        {key:"wind", label:"바람 소리", filename:"wind", visual:"바람의 궤적", motion:1.12, rgb:[96,143,145]},
-        {key:"forest", label:"숲 환경음", filename:"forest", visual:"숲의 빛", motion:.92, rgb:[102,176,132]}
+        {key:"wind", label:"바람 소리", filename:"wind", visual:"바람의 입자", motion:1.12, rgb:[101,158,126]},
+        {key:"forest", label:"숲 환경음", filename:"forest", visual:"숲의 입자와 빛", motion:.92, rgb:[102,176,132]}
       ]},
-      { title:"인공 소리", icon:"sound-artificial.svg", rgb:[180,170,220], options:[
+      { title:"인공 소리", icon:"assets/sound-artificial.svg", rgb:[180,170,220], options:[
         {key:"white", label:"화이트 노이즈", filename:"white-noise", visual:"노이즈 격자", motion:1.02, rgb:[188,194,214]},
         {key:"book", label:"책 넘기는 소리", filename:"book", visual:"페이지의 결", motion:.88, rgb:[184,164,138]},
-        {key:"keyboard", label:"키보드 소리", filename:"keyboard", visual:"키 입력 파동", motion:1.20, rgb:[142,156,214]}
+        {key:"keyboard", label:"키보드 소리", filename:"keyboard", visual:"키보드 입자", motion:1.20, rgb:[142,156,214]}
       ]},
-      { title:"음악", icon:"sound-music.svg", rgb:[168,154,220], options:[
-        {key:"ambient", label:"앰비언트", filename:"ambient", visual:"잔향 성운", motion:.82, rgb:[126,150,214]},
-        {key:"lofi", label:"로파이", filename:"lofi", visual:"리듬 스펙트럼", motion:.98, rgb:[184,142,204]},
-        {key:"meditation", label:"명상 음악", filename:"meditation", visual:"호흡의 원", motion:.76, rgb:[118,180,170]}
+      { title:"음악", icon:"assets/sound-music.svg", rgb:[168,154,220], options:[
+        {key:"ambient", label:"앰비언트", filename:"ambient", visual:"잔향의 빛", motion:.82, rgb:[126,150,214]},
+        {key:"rhythmic", label:"리드미컬 앰비언트", filename:"rhythmic-ambient", visual:"청록빛 흐름", motion:1, rgb:[64,190,157]},
+        {key:"lofi", label:"로파이", filename:"lofi", visual:"유막과 입자", motion:.98, rgb:[153,106,177]},
+        {key:"meditation", label:"명상 음악", filename:"meditation", visual:"사찰의 향 연기", motion:.76, rgb:[118,180,170]}
       ]}
     ];
 
@@ -4753,9 +4835,13 @@
       if(push && current !== name) history.push(current);
       current = name;
       document.body.classList.toggle("experience-active", name === "experience");
+      document.body.classList.toggle("lofi-experience", name === "experience" && appState.sound?.key === "lofi");
+      document.body.classList.toggle("rhythmic-experience", name === "experience" && appState.sound?.key === "rhythmic");
       document.body.classList.toggle("keyboard-experience", name === "experience" && appState.sound?.key === "keyboard");
       document.body.classList.toggle("wave-experience", name === "experience" && appState.sound?.key === "waves");
       document.body.classList.toggle("wind-experience", name === "experience" && appState.sound?.key === "wind");
+      document.body.classList.toggle("forest-experience", name === "experience" && appState.sound?.key === "forest");
+      document.body.classList.toggle("ambient-experience", name === "experience" && appState.sound?.key === "ambient");
       document.body.classList.toggle("generic-experience", name === "experience" && !["keyboard","waves"].includes(appState.sound?.key));
       document.body.classList.toggle("natural-detail-active", name === "soundDetail" && appState.soundGroup?.title === "자연 소리");
       document.body.classList.toggle("music-detail-active", name === "soundDetail" && appState.soundGroup?.title === "음악");
@@ -4802,7 +4888,7 @@
         b.style.setProperty("--scatter-y", `${scatterY}px`);
         b.style.setProperty("--morph-delay", `${sceneIndex*42}ms`);
         b.style.setProperty("--intro-delay", `${80+sceneIndex*90}ms`);
-        b.innerHTML=`<div class="scene-icon"><img class="scene-custom-icon" src="${SCENE_ICONS[sc.icon]}" alt="${sc.short}"></div><div class="scene-name">${sc.short}</div>`;
+        b.innerHTML=`<div class="scene-icon"><img class="scene-custom-icon" src="${SCENE_ICONS[sc.icon]}" alt="" aria-hidden="true"></div><div class="scene-name">${sc.short}</div>`;
         b.onclick=()=>{ appState.scene=sc; goTo("level"); };
         sceneGrid.appendChild(b);
       });
@@ -5010,9 +5096,9 @@
     function renderLevels(){
       pressureScale.innerHTML="";
       const levelIcons = [
-        "level-low-brain.png",
-        "level-mid-brain.png",
-        "level-high-brain.png"
+        "assets/level-low-brain.png",
+        "assets/level-mid-brain.png",
+        "assets/level-high-brain.png"
       ];
       LEVELS.forEach((lv, levelIndex)=>{
         const button = document.createElement("button");
@@ -5027,7 +5113,10 @@
         const label = document.createElement("span");
         label.className = "pressure-option-label";
         label.textContent = lv.label;
-        button.append(icon, label);
+        const description = document.createElement("span");
+        description.className = "pressure-option-desc";
+        description.textContent = lv.desc;
+        button.append(icon, label, description);
         button.addEventListener("pointerenter", ()=>{
           pressureTarget = levelIndex / 2;
           updatePressureUI(pressureTarget);
@@ -5040,9 +5129,9 @@
     function renderSounds(){
       soundLayout.innerHTML="";
       const categoryImages=[
-        "sound-category-natural.png",
-        "sound-category-artificial.png",
-        "sound-category-music.png"
+        "assets/sound-category-natural.png",
+        "assets/sound-category-artificial.png",
+        "assets/sound-category-music.png"
       ];
       SOUND_GROUPS.forEach((group,groupIndex)=>{
         const box=document.createElement("button");
@@ -5073,11 +5162,11 @@
       screens.soundDetail.classList.toggle("detail-artificial", isArtificial);
       detailVisual.classList.toggle("is-visible", isNatural || isMusic || isArtificial);
       detailVisual.style.backgroundImage=isNatural
-        ? "url('natural-detail-landscape.png')"
+        ? "url('assets/natural-detail-landscape.png')"
         : isMusic
-          ? "url('music-detail-concert-hall.jpg')"
+          ? "url('assets/music-detail-concert-hall.jpg')"
           : isArtificial
-            ? "url('artificial-detail-tools.jpg')"
+            ? "url('assets/artificial-detail-tools.jpg')"
             : "none";
       detailList.innerHTML="";
       group.options.forEach(opt=>{
@@ -5186,13 +5275,23 @@
 
     // Decode audio bytes directly so file:// playback never enters a CORS-silenced media source.
     const audioEl=document.getElementById("userAudio");
+    const tdParticleVideo=document.getElementById("tdParticleVideo");
+    const tdParticleToggle=document.getElementById("tdParticleToggle");
+    function updateParticleToggle(){
+      const playing=!tdParticleVideo.paused && !tdParticleVideo.ended;
+      tdParticleToggle.textContent=playing?"일시정지":"재생";
+      tdParticleToggle.setAttribute("aria-pressed",String(playing));
+    }
+    tdParticleVideo.addEventListener("play",updateParticleToggle);
+    tdParticleVideo.addEventListener("pause",updateParticleToggle);
+    tdParticleToggle.onclick=()=>soundToggle.click();
     const audioUpload=document.getElementById("audioUpload");
     const audioStatus=document.getElementById("audioStatus");
     const soundToggle=document.getElementById("soundToggle");
     const audioPanel=document.querySelector("#experience .audio-panel");
     let audioCtx=null, analyser=null, sourceNode=null, freqData=null;
     let smooth={energy:0,bass:0,mid:0,treble:0,beat:0,raw:0};
-    let objectURL=null, selectedBuffer=null, audioMode="media";
+    let objectURL=null, selectedBuffer=null, audioMode="media", visualOnlyParticle=false;
     let bufferPlaying=false, bufferOffset=0, bufferStartedAt=0, audioRequestId=0;
     const decodedAudioCache=new Map();
     const embeddedAudioLoads=new Map();
@@ -5221,11 +5320,14 @@
       return audioCtx.state==="running";
     }
 
-    function audioPathFor(ext){ return `${appState.sound.filename}.${ext}`; }
+    function audioPathFor(ext){ return `audio/${appState.sound.filename}.${ext}`; }
     function isAudioPlaying(){
+      if(audioMode==="particle-video") return !tdParticleVideo.paused && !tdParticleVideo.ended;
       return audioMode==="buffer" ? bufferPlaying : !audioEl.paused && !audioEl.ended;
     }
     function pausePlayback(reset=false){
+      tdParticleVideo.pause();
+      if(reset){ try { tdParticleVideo.currentTime=0; } catch(ignored) {} }
       if(bufferPlaying && selectedBuffer && audioCtx){
         bufferOffset=(bufferOffset+audioCtx.currentTime-bufferStartedAt)%selectedBuffer.duration;
       }
@@ -5259,7 +5361,7 @@
             script.onload=null; script.onerror=null; script.remove();
             if(error) reject(error); else resolve();
           };
-          script.src=`offline/${encodeURIComponent(filename)}.js`;
+          script.src=`audio/offline/${encodeURIComponent(filename)}.js`;
           script.onload=()=>finish();
           script.onerror=()=>finish(new Error("Local sound file could not be opened"));
           document.head.appendChild(script);
@@ -5274,7 +5376,7 @@
       if(window.location.protocol==="file:") return embeddedAudioBytes(filename);
       for(const ext of ["mp3","wav"]){
         try {
-          const response=await fetch(`${encodeURIComponent(filename)}.${ext}`);
+          const response=await fetch(`audio/${encodeURIComponent(filename)}.${ext}`);
           if(response.ok) return await response.arrayBuffer();
         } catch(ignored) {}
       }
@@ -5301,10 +5403,10 @@
           if(requestId!==audioRequestId) return finish(false);
           if(!triedWav){
             triedWav=true;
-            audioEl.src=`${sound.filename}.wav`; audioEl.load();
+            audioEl.src=`audio/${sound.filename}.wav`; audioEl.load();
           } else finish(false);
         };
-        audioEl.src=`${sound.filename}.mp3`; audioEl.load();
+        audioEl.src=`audio/${sound.filename}.mp3`; audioEl.load();
       });
     }
 
@@ -5313,9 +5415,56 @@
       const sound=appState.sound;
       pausePlayback(true);
       selectedBuffer=null;
+      visualOnlyParticle=false;
       hideAudioRecovery();
       soundToggle.textContent="재생";
       status("소리를 준비하고 있어요.");
+      const visualOnlyMedia={
+        book:{src:"assets/book/touchdesigner-book-random-lines-60fps.mp4",poster:"assets/book/poster.png",label:"책 넘기는 소리에 맞춰 화면의 무작위 가장자리에서 반대편으로 흐르는 흰색 선 영상"},
+        keyboard:{src:"assets/keyboard/touchdesigner-keyboard-finale-60fps.mp4",poster:"assets/keyboard/poster.png",label:"키보드 소리의 리듬에 맞춰 무작위 위치에서 유연하게 나타나는 흰색 입자 영상"},
+        white:{src:"assets/white-noise/touchdesigner-white-noise-60fps.mp4",poster:"assets/white-noise/poster.png",label:"화이트 노이즈에 맞춰 움직이는 흰색 입자 영상"}
+      }[sound.key];
+      if(visualOnlyMedia){
+        const source=visualOnlyMedia.src;
+        tdParticleVideo.poster=visualOnlyMedia.poster;
+        tdParticleVideo.setAttribute("aria-label",visualOnlyMedia.label);
+        if(tdParticleVideo.getAttribute("src")!==source){
+          tdParticleVideo.src=source;
+          tdParticleVideo.load();
+        }
+        tdParticleVideo.muted=true;
+        tdParticleVideo.volume=0;
+        tdParticleVideo.loop=true;
+        visualOnlyParticle=true;
+        document.body.classList.add("td-particle-active");
+      }
+      if(["waves","meditation","rain","lofi","wind","rhythmic","forest","ambient"].includes(sound.key)){
+        audioMode="particle-video";
+        const media={
+          ambient:{src:"assets/ambient/touchdesigner-ambient-afterglow-30fps.mp4",poster:"assets/ambient/poster.png",label:"앰비언트 음악에 따라 펼쳐지고 겹쳐지며 잔향을 남기는 은백색 입자 광장"},
+          forest:{src:"assets/forest/touchdesigner-forest-reference-filaments-30fps.mp4",poster:"assets/forest/poster.png",label:"숲의 소리에 맞춰 겹겹이 흐르는 녹색 입자와 가느다란 빛의 실"},
+          rhythmic:{src:"assets/rhythmic-ambient/recorded-motion-jade-sharp-56s.mp4",poster:"assets/rhythmic-ambient/poster.png",label:"참고 영상의 움직임과 원음을 유지한 청록빛 입자 재구성 영상"},
+          wind:{src:"assets/wind/touchdesigner-wind-green-flow-60fps.mp4",poster:"assets/wind/poster.png",label:"바람 소리와 함께 화면 전체로 흐르고 회전하는 녹색 입자 영상"},
+          lofi:{src:"assets/lofi/touchdesigner-lofi-soft-fullframe-60fps.mp4",poster:"assets/lofi/poster.png",label:"로파이 음악에 맞춰 화면 전체로 흐르는 부드러운 보랏빛 유막과 입자 영상"},
+          keyboard:{src:"assets/keyboard/touchdesigner-keyboard-finale-60fps.mp4",poster:"assets/keyboard/poster.png",label:"키보드 소리에 맞춰 흩어지고 마지막에 모두 터지는 입자 영상"},
+          waves:{src:"assets/ocean/touchdesigner-balanced-blue-60fps.mp4",poster:"assets/ocean/poster.png",label:"소리와 함께 흐르는 파도 입자 영상"},
+          meditation:{src:"assets/meditation/touchdesigner-moktak-temple-smoke-60fps.mp4",poster:"assets/meditation/poster.png",label:"사방에서 안으로 흐르고 목탁의 타격에 따라 퍼지는 입자 연기와 은은한 사찰의 처마선"},
+          rain:{src:"assets/rain/touchdesigner-particle-rain-60fps.mp4",poster:"assets/rain/poster.png",label:"빗소리에 맞춰 떨어지고 흩어지는 빗방울 입자 영상"}
+        }[sound.key];
+        const source=media.src;
+        tdParticleVideo.poster=media.poster;
+        tdParticleVideo.setAttribute("aria-label",media.label);
+        if(tdParticleVideo.getAttribute("src")!==source){
+          tdParticleVideo.src=source;
+          tdParticleVideo.load();
+        }
+        tdParticleVideo.muted=false;
+        tdParticleVideo.volume=1;
+        document.body.classList.add("td-particle-active");
+        status(`소리 · ${sound.label}<br>시각화 · ${sound.visual}`);
+        updateParticleToggle();
+        return true;
+      }
       try {
         const available=await setupAudio();
         if(requestId!==audioRequestId || current!=="experience") return false;
@@ -5349,7 +5498,21 @@
     async function playAudio(){
       const requestId=audioRequestId;
       try {
-        if(audioMode==="buffer"){
+        if(visualOnlyParticle){
+          tdParticleVideo.muted=true;
+          tdParticleVideo.volume=0;
+          await tdParticleVideo.play();
+          if(requestId!==audioRequestId || current!=="experience"){
+            tdParticleVideo.pause();return;
+          }
+        }
+        if(audioMode==="particle-video"){
+          tdParticleVideo.muted=false;tdParticleVideo.volume=1;
+          await tdParticleVideo.play();
+          if(requestId!==audioRequestId || current!=="experience"){
+            tdParticleVideo.pause();return;
+          }
+        } else if(audioMode==="buffer"){
           if(!selectedBuffer) return;
           const available=await setupAudio();
           if(requestId!==audioRequestId || current!=="experience") return;
@@ -5383,20 +5546,28 @@
     function stopExperience(){
       ++audioRequestId;
       visualActive=false;
-      document.body.classList.remove("keyboard-experience","wave-experience","wind-experience","generic-experience");
+      document.body.classList.remove("rhythmic-experience","lofi-experience","keyboard-experience","wave-experience","wind-experience","forest-experience","ambient-experience","generic-experience","td-particle-active");
       pausePlayback(true);
+      visualOnlyParticle=false;
       selectedBuffer=null;
       hideAudioRecovery();
       soundToggle.textContent="재생";
       smooth={energy:0,bass:0,mid:0,treble:0,beat:0,raw:0};
     }
     soundToggle.onclick=async()=>{ if(isAudioPlaying()) stopAudio(); else await playAudio(); };
+    tdParticleVideo.addEventListener("error",()=>{
+      if(current!=="experience" || (audioMode!=="particle-video" && !visualOnlyParticle)) return;
+      status("입자 영상을 불러오지 못했어요. 폴더를 모두 압축 해제한 뒤 다시 열어 주세요.");
+      soundToggle.textContent="재생";
+      showAudioRecovery();
+    });
 
     audioUpload.onchange=async event=>{
       const file=event.target.files?.[0];
       if(!file) return;
       const requestId=++audioRequestId;
       pausePlayback(true); selectedBuffer=null;
+      document.body.classList.remove("td-particle-active");
       try {
         if(!await setupAudio()) throw new Error("Web Audio is unavailable");
         const bytes=await file.arrayBuffer();
@@ -5452,15 +5623,15 @@
       particles=[]; aux=[]; rings=[]; bars=[];
       const key=appState.sound?.key || "ambient";
       const count=baseCount();
-      if(key==="rain") initRain(count);
+      if(key==="rain") return;
       else if(key==="waves") initWaves(count);
-      else if(key==="wind") initWind(count);
+      else if(key==="wind") return;
       else if(key==="forest") initForest(count);
       else if(key==="white") initNoiseMatrix(count);
       else if(key==="cafe") initCafe(count);
       else if(key==="book") initBook(count);
-      else if(key==="keyboard") initKeyboard(count);
-      else if(key==="lofi") initLofi(count);
+      else if(key==="keyboard") return;
+      else if(key==="lofi") return;
       else if(key==="meditation") initMeditation(count);
       else initAmbient(count);
     }
@@ -5468,35 +5639,6 @@
     function resetParticle(p,x=rand(0,W),y=rand(0,H)){
       p.x=x;p.y=y;p.vx=rand(-.5,.5);p.vy=rand(-.5,.5);p.r=rand(1,3);p.a=rand(.22,.72);p.phase=rand(0,6.28);
       return p;
-    }
-
-    function initRain(count){
-      particles=Array.from({length:Math.floor(count*.92)},()=>({
-        x:rand(0,W), y:rand(-H,H), len:rand(14,44), speed:rand(2.4,6.4), drift:rand(-.3,.3), a:rand(.18,.55)
-      }));
-      aux=Array.from({length:90},()=>({x:rand(0,W),y:rand(H*.55,H),r:rand(4,26),life:rand(.1,1)}));
-    }
-
-    function drawRain(dt,t,rgb,amp){
-      const speedMul=(.72+smooth.energy*2.0+smooth.treble*2.2)*amp;
-      ctx.save(); ctx.globalCompositeOperation="screen";
-      ctx.strokeStyle=`rgba(${rgb[0]},${rgb[1]},${rgb[2]},.38)`;
-      ctx.lineWidth=1;
-      for(const p of particles){
-        p.y += p.speed*speedMul*dt*.065;
-        p.x += (p.drift + Math.sin(t*.001+p.y*.01)*.18)*dt*.065;
-        if(p.y>H+60){ p.y=rand(-160,-20); p.x=rand(0,W); }
-        ctx.globalAlpha=p.a*(.55+smooth.treble*.9);
-        ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x+p.drift*8,p.y+p.len*(1+smooth.energy)); ctx.stroke();
-      }
-      ctx.globalAlpha=1;
-      for(const r of aux){
-        r.life -= .006*dt*.06*(1+smooth.treble*2);
-        if(r.life<=0){ r.x=rand(0,W); r.y=rand(H*.55,H); r.r=rand(3,22)*(1+smooth.bass); r.life=1; }
-        ctx.strokeStyle=`rgba(${rgb[0]},${rgb[1]},${rgb[2]},${.12*r.life})`;
-        ctx.beginPath(); ctx.arc(r.x,r.y,r.r*(1-r.life+.2),0,Math.PI*2); ctx.stroke();
-      }
-      ctx.restore();
     }
 
     function initWaves(count){
@@ -5593,32 +5735,6 @@
         ctx.fillRect(gx,gy,gs,gs);
       }
       ctx.globalAlpha=1;
-      ctx.restore();
-    }
-
-    function initWind(count){
-      particles=Array.from({length:Math.floor(count*.68)},()=>({x:rand(-W,W),y:rand(0,H),vx:rand(1,4),len:rand(60,170),phase:rand(0,6.28),a:rand(.08,.30),tone:rand(0,1)}));
-    }
-
-    function drawWind(dt,t,rgb,amp){
-      ctx.save(); ctx.globalCompositeOperation="screen"; ctx.lineCap="round";
-      const sp=(.7+smooth.mid*3.4+smooth.energy*1.4)*amp;
-      for(const p of particles){
-        p.x += p.vx*sp*dt*.065;
-        p.y += Math.sin(t*.001+p.phase+p.x*.006)*.55*sp;
-        if(p.x>W+p.len){p.x=-p.len-rand(0,W*.3);p.y=rand(0,H);}
-        const y2=p.y+Math.sin(p.x*.015+t*.001+p.phase)*18*(1+smooth.treble);
-        const windColor=mix([62,99,108],[236,233,214],p.tone);
-        const grad=ctx.createLinearGradient(p.x-p.len,p.y,p.x,y2);
-        grad.addColorStop(0,`rgba(${windColor[0]},${windColor[1]},${windColor[2]},0)`);
-        grad.addColorStop(.65,`rgba(${windColor[0]},${windColor[1]},${windColor[2]},${p.a*.35})`);
-        grad.addColorStop(1,`rgba(${windColor[0]},${windColor[1]},${windColor[2]},${p.a*(.82+smooth.treble)})`);
-        ctx.shadowColor=`rgba(${windColor[0]},${windColor[1]},${windColor[2]},.18)`;
-        ctx.shadowBlur=3+smooth.energy*5;
-        ctx.strokeStyle=grad; ctx.lineWidth=.7+smooth.energy*1.2;
-        ctx.beginPath(); ctx.moveTo(p.x-p.len,p.y); ctx.quadraticCurveTo(p.x-p.len*.45,p.y+Math.sin(t*.001+p.phase)*28,p.x,y2); ctx.stroke();
-      }
-      ctx.shadowBlur=0;
       ctx.restore();
     }
 
@@ -5730,90 +5846,6 @@
       ctx.restore();
     }
 
-    function initKeyboard(count){
-      const cols=9, rows=10;
-      particles=[];
-      for(let y=0;y<rows;y++) for(let x=0;x<cols;x++) particles.push({
-        x:(x+.5)*W/cols,
-        y:(y+.5)*H/rows,
-        w:W/cols*.58,
-        h:H/rows*.52,
-        pulse:rand(.03,.42),
-        phase:rand(0,6.28),
-        noise:rand(.12,.9)
-      });
-      aux=Array.from({length:56},()=>resetParticle({},rand(0,W),rand(0,H)));
-    }
-
-    function drawKeyboard(dt,t,rgb,amp){
-      ctx.save();
-      ctx.globalCompositeOperation="source-over";
-
-      // Deep blue-black photographic field.
-      const bg=ctx.createRadialGradient(W*.52,H*.44,0,W*.52,H*.44,Math.max(W,H)*.78);
-      bg.addColorStop(0,"#09152b");
-      bg.addColorStop(.48,"#030c1d");
-      bg.addColorStop(1,"#00040d");
-      ctx.fillStyle=bg;
-      ctx.fillRect(0,0,W,H);
-
-      // Soft hand/arm shadows behind the key grid.
-      ctx.save();
-      ctx.filter="blur(24px)";
-      ctx.globalAlpha=.16;
-      ctx.fillStyle="#000207";
-      const handY=H*.54+Math.sin(t*.00022)*H*.018;
-      for(let side of [-1,1]){
-        ctx.save();
-        ctx.translate(W*(side<0?.28:.72),handY);
-        ctx.rotate(side*(.16+Math.sin(t*.00018)*.025));
-        ctx.beginPath(); ctx.ellipse(0,0,W*.115,H*.27,0,0,Math.PI*2); ctx.fill();
-        for(let f=0;f<4;f++){
-          ctx.beginPath();
-          ctx.ellipse(side*(f-1.5)*W*.025,-H*(.14+f*.014),W*.024,H*.17,-side*.08,0,Math.PI*2);
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-      ctx.restore();
-
-      ctx.globalCompositeOperation="screen";
-      for(const key of particles){
-        if(Math.random()<(.006+smooth.treble*.10+smooth.beat*.16)) key.pulse=1;
-        key.pulse*=.91;
-        const idle=.16+.10*Math.sin(t*.0007+key.phase);
-        const energy=Math.min(1,idle+key.pulse*.74+smooth.energy*.34);
-        const x=key.x-key.w/2, y=key.y-key.h/2;
-
-        ctx.shadowColor="rgba(177,202,255,.72)";
-        ctx.shadowBlur=6+energy*13;
-        ctx.fillStyle=`rgba(126,151,205,${.18+energy*.52})`;
-        ctx.fillRect(x,y,key.w,key.h);
-        ctx.shadowBlur=0;
-        ctx.strokeStyle=`rgba(221,232,255,${.22+energy*.48})`;
-        ctx.lineWidth=1.15;
-        ctx.strokeRect(x+.5,y+.5,key.w-1,key.h-1);
-
-        // Fine television-like grain inside every luminous key.
-        const grains=10+Math.floor(energy*18);
-        ctx.fillStyle=`rgba(244,248,255,${.13+energy*.22})`;
-        for(let n=0;n<grains;n++){
-          const gx=x+((Math.sin(key.phase*91+n*17+t*.0013)*.5+.5)*key.w);
-          const gy=y+((Math.cos(key.phase*73+n*29+t*.0011)*.5+.5)*key.h);
-          ctx.fillRect(gx,gy,1,1);
-        }
-      }
-      for(const p of aux){
-        p.x += Math.sin(t*.00035+p.phase)*.08;
-        p.y += Math.cos(t*.0003+p.phase)*.05;
-        const s=Math.max(.5,p.r*.55);
-        ctx.globalAlpha=.04+p.a*.08;
-        ctx.fillStyle="#dce7ff";
-        ctx.fillRect(p.x,p.y,s,s);
-      }
-      ctx.globalAlpha=1; ctx.restore();
-    }
-
     function initAmbient(count){
       particles=Array.from({length:Math.floor(count*.75)},()=>({a:rand(0,6.28),d:rand(20,Math.min(W,H)*.46),r:rand(.8,2.6),speed:rand(-.001,.001),phase:rand(0,6.28),alpha:rand(.16,.48)}));
       rings=Array.from({length:7},(_,i)=>({r:Math.min(W,H)*(.08+i*.065),phase:rand(0,6.28)}));
@@ -5836,40 +5868,6 @@
         const s=p.r*(4+smooth.energy*9);
         ctx.globalAlpha=p.alpha*(.35+smooth.energy*.9);
         ctx.drawImage(sprites.main,x-s,y-s,s*2,s*2);
-      }
-      ctx.globalAlpha=1; ctx.restore();
-    }
-
-    function initLofi(count){
-      const n=48;
-      bars=Array.from({length:n},(_,i)=>({i,val:0}));
-      particles=Array.from({length:Math.floor(count*.45)},()=>resetParticle({},rand(0,W),rand(0,H)));
-    }
-
-    function drawLofi(dt,t,rgb,amp){
-      ctx.save(); ctx.globalCompositeOperation="screen";
-      const baseY=H*.72;
-      const barW=W/(bars.length+6);
-      for(const b of bars){
-        const spectrumLength=freqData?.length || 0;
-        const idx=spectrumLength ? Math.min(spectrumLength-1, Math.floor(b.i/bars.length*spectrumLength)) : 0;
-        const target=spectrumLength ? freqData[idx]/255 : 0;
-        b.val += (target-b.val)*.22;
-        const h=b.val*H*.36*(.7+amp*.4);
-        const x=(b.i+3)*barW;
-        const grad=ctx.createLinearGradient(x,baseY-h,x,baseY);
-        grad.addColorStop(0,`rgba(255,255,255,.34)`);
-        grad.addColorStop(1,`rgba(${rgb[0]},${rgb[1]},${rgb[2]},.12)`);
-        ctx.fillStyle=grad;
-        ctx.fillRect(x,baseY-h,barW*.46,h);
-      }
-      for(const p of particles){
-        p.x += Math.sin(t*.0008+p.phase)*(.2+smooth.mid);
-        p.y += Math.cos(t*.0009+p.phase)*(.2+smooth.mid);
-        if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
-        const s=p.r*(3.5+smooth.bass*9);
-        ctx.globalAlpha=p.a*(.18+smooth.bass*.8);
-        ctx.drawImage(sprites.warm,p.x-s,p.y-s,s*2,s*2);
       }
       ctx.globalAlpha=1; ctx.restore();
     }
@@ -5913,6 +5911,7 @@
         ctx.clearRect(0,0,W,H);
         return;
       }
+      if(document.body.classList.contains("td-particle-active")) return;
       frameCount++;
       const dt=Math.min(34, lastTime ? t-lastTime : 16.7);
       lastTime=t;
@@ -5926,15 +5925,11 @@
         ctx.fillStyle="rgba(2,6,16,.18)";
         ctx.fillRect(0,0,W,H);
       }
-      if(key==="rain") drawRain(dt,t,rgb,amp);
-      else if(key==="waves") drawWaves(dt,t,rgb,amp);
-      else if(key==="wind") drawWind(dt,t,rgb,amp);
+      if(key==="waves") drawWaves(dt,t,rgb,amp);
       else if(key==="forest") drawForest(dt,t,rgb,amp);
       else if(key==="white") drawNoiseMatrix(dt,t,rgb,amp);
       else if(key==="cafe") drawCafe(dt,t,rgb,amp);
       else if(key==="book") drawBook(dt,t,rgb,amp);
-      else if(key==="keyboard") drawKeyboard(dt,t,rgb,amp);
-      else if(key==="lofi") drawLofi(dt,t,rgb,amp);
       else if(key==="meditation") drawMeditation(dt,t,rgb,amp);
       else drawAmbient(dt,t,rgb,amp);
 
@@ -5949,11 +5944,15 @@
         `<strong>상황</strong> ${appState.scene.label}<br>`+
         `<strong>강도</strong> ${appState.level.label}<br>`+
         `<strong>소리</strong> ${appState.soundGroup.title} · ${appState.sound.label}<br>`+
-        `<strong>파일</strong> ${appState.sound.filename}.mp3 또는 .wav<br>`+
+        `<strong>파일</strong> audio/${appState.sound.filename}.mp3 또는 .wav<br>`+
         `<strong>시각화</strong> ${appState.sound.visual} · 주파수 반응형`;
+      document.body.classList.toggle("lofi-experience", appState.sound?.key === "lofi");
+      document.body.classList.toggle("rhythmic-experience", appState.sound?.key === "rhythmic");
       document.body.classList.toggle("keyboard-experience", appState.sound?.key === "keyboard");
       document.body.classList.toggle("wave-experience", appState.sound?.key === "waves");
       document.body.classList.toggle("wind-experience", appState.sound?.key === "wind");
+      document.body.classList.toggle("forest-experience", appState.sound?.key === "forest");
+      document.body.classList.toggle("ambient-experience", appState.sound?.key === "ambient");
       document.body.classList.toggle("generic-experience", !["keyboard","waves"].includes(appState.sound?.key));
       const keyboardLevelMeta=document.getElementById("keyboardLevelMeta");
       if(keyboardLevelMeta) keyboardLevelMeta.textContent=`강도 · ${appState.level.label}`;
@@ -5963,10 +5962,10 @@
       const genericLevelMeta=document.getElementById("genericLevelMeta");
       const genericSoundMeta=document.getElementById("genericSoundMeta");
       const genericVisualMeta=document.getElementById("genericVisualMeta");
-      if(genericVisualTitle) genericVisualTitle.textContent=`${appState.sound.visual} · 소리 반응형`;
+      if(genericVisualTitle) genericVisualTitle.textContent=appState.sound.key==="ambient" ? "앰비언트 · 잔향의 빛" : appState.sound.key==="forest" ? "숲 환경음 · 입자와 빛" : appState.sound.key==="rhythmic" ? "리드미컬 앰비언트 · 청록빛 흐름" : appState.sound.key==="wind" ? "바람의 흐름 · 녹색 입자" : appState.sound.key==="lofi" ? "로파이 · 소용돌이 입자" : `${appState.sound.visual} · 소리 반응형`;
       if(genericLevelMeta) genericLevelMeta.textContent=`강도 · ${appState.level.label}`;
       if(genericSoundMeta) genericSoundMeta.textContent=`소리 · ${appState.soundGroup.title} · ${appState.sound.label}`;
-      if(genericVisualMeta) genericVisualMeta.textContent=`시각화 · ${appState.sound.visual} · 주파수 반응형`;
+      if(genericVisualMeta) genericVisualMeta.textContent=appState.sound.key==="ambient" ? "시각화 · 겹겹이 펼쳐지는 은백색 입자" : appState.sound.key==="forest" ? "시각화 · 녹색 입자와 빛의 실" : appState.sound.key==="rhythmic" ? "시각화 · 음악과 함께 흐르는 청록빛 형상" : appState.sound.key==="wind" ? "시각화 · 바람결을 따라 흐르는 입자" : appState.sound.key==="lofi" ? "시각화 · 겹겹이 흐르는 입자" : `시각화 · ${appState.sound.visual} · 주파수 반응형`;
       visualActive=true;
       initVisual();
       const ok=await loadSelectedAudio();

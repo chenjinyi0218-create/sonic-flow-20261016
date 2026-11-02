@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <title>Interpersonal relationships</title>
+ <defs>
+  <linearGradient id="silver" x1=".18" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+   <stop stop-color="#edf4fa"/><stop offset=".44" stop-color="#c6d4e1"/><stop offset="1" stop-color="#819ab2"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#9aafc4" stop-opacity=".12"/>
+  </linearGradient>
+ </defs>
+ <style>
+  .body { fill:url(#silver); stroke:url(#rim); stroke-width:.55; stroke-linejoin:round; }
+  .cut { fill:none; stroke:#31465e; stroke-width:2.15; stroke-linecap:round; stroke-linejoin:round; opacity:.78; }
+  .edge { fill:none; stroke:#f8fcff; stroke-width:1.0; stroke-linecap:round; opacity:.5; }
+  .hand { fill:none; stroke:#edf6fc; stroke-width:3.8; stroke-linecap:round; stroke-linejoin:round; }
+  .binding { fill:none; stroke:#e4edf5; stroke-width:4.2; stroke-linecap:round; }
+  .back { fill:#9db2c6; stroke:#d7e4ef; stroke-opacity:.3; }
+ </style>
+ <g class="body">
+ <path d="M15 11H37C42 11 45 14 45 19V30C45 34 42 37 37 37H25L14 44L15 37C10 37 7 34 7 30V19C7 14 10 11 15 11Z"/>
+ <path d="M45 26H49C54 26 57 29 57 34V44C57 48 54 51 49 51H46L51 57L39 51H34C29 51 26 48 26 44V41H37C43 41 48 36 48 30V26Z" class="back"/>
+ <path d="M16 22H34M16 28H28" class="cut"/>
+ <path d="M13 14H37C39.5 14 41 15 42 18" class="edge"/>
+ 
+ </g>
+</svg>

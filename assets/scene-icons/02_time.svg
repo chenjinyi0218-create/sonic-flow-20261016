@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <title>Time pressure</title>
+ <defs>
+  <linearGradient id="silver" x1=".18" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+   <stop stop-color="#edf4fa"/><stop offset=".44" stop-color="#c6d4e1"/><stop offset="1" stop-color="#819ab2"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#9aafc4" stop-opacity=".12"/>
+  </linearGradient>
+ </defs>
+ <style>
+  .body { fill:url(#silver); stroke:url(#rim); stroke-width:.55; stroke-linejoin:round; }
+  .cut { fill:none; stroke:#31465e; stroke-width:2.15; stroke-linecap:round; stroke-linejoin:round; opacity:.78; }
+  .edge { fill:none; stroke:#f8fcff; stroke-width:1.0; stroke-linecap:round; opacity:.5; }
+  .hand { fill:none; stroke:#edf6fc; stroke-width:3.8; stroke-linecap:round; stroke-linejoin:round; }
+  .binding { fill:none; stroke:#e4edf5; stroke-width:4.2; stroke-linecap:round; }
+  .back { fill:#9db2c6; stroke:#d7e4ef; stroke-opacity:.3; }
+ </style>
+ <g class="body">
+ <path fill-rule="evenodd" d="M32 8A24 24 0 1 1 32 56A24 24 0 1 1 32 8ZM32 13.5A18.5 18.5 0 1 0 32 50.5A18.5 18.5 0 1 0 32 13.5Z"/>
+ <circle cx="32" cy="32" r="16.2" fill="#c5d6e6" opacity=".09" stroke="none"/>
+ <path d="M32 20V32L41 37" class="hand"/>
+ <circle cx="32" cy="32" r="2.5"/>
+ <path d="M17 16C26 7 41 8 49 17" class="edge"/>
+ 
+ </g>
+</svg>

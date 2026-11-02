@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <title>Academic overload</title>
+ <defs>
+  <linearGradient id="silver" x1=".18" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+   <stop stop-color="#edf4fa"/><stop offset=".44" stop-color="#c6d4e1"/><stop offset="1" stop-color="#819ab2"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#9aafc4" stop-opacity=".12"/>
+  </linearGradient>
+ </defs>
+ <style>
+  .body { fill:url(#silver); stroke:url(#rim); stroke-width:.55; stroke-linejoin:round; }
+  .cut { fill:none; stroke:#31465e; stroke-width:2.15; stroke-linecap:round; stroke-linejoin:round; opacity:.78; }
+  .edge { fill:none; stroke:#f8fcff; stroke-width:1.0; stroke-linecap:round; opacity:.5; }
+  .hand { fill:none; stroke:#edf6fc; stroke-width:3.8; stroke-linecap:round; stroke-linejoin:round; }
+  .binding { fill:none; stroke:#e4edf5; stroke-width:4.2; stroke-linecap:round; }
+  .back { fill:#9db2c6; stroke:#d7e4ef; stroke-opacity:.3; }
+ </style>
+ <g class="body">
+ <path d="M12 14C20 12.5 26 14.6 30 18V50C25 46.4 19 44.5 12.5 45.5C9.8 45.9 8 44.5 8 42V19C8 16.4 9.3 14.6 12 14ZM52 14C44 12.5 38 14.6 34 18V50C39 46.4 45 44.5 51.5 45.5C54.2 45.9 56 44.5 56 42V19C56 16.4 54.7 14.6 52 14Z"/>
+ <path d="M15 24C19 23.8 22.5 24.7 25 26M15 31C19 30.8 22.5 31.7 25 33M39 26C42 24.7 45 23.8 49 24M39 33C42 31.7 45 30.8 49 31" class="cut"/>
+ <path d="M12 16C19 14.8 25 16.7 28 19M36 19C40 16.4 46 15 52 16" class="edge"/>
+ 
+ </g>
+</svg>

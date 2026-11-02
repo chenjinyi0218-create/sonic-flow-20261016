@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <title>Self-imposed pressure</title>
+ <defs>
+  <linearGradient id="silver" x1=".18" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+   <stop stop-color="#edf4fa"/><stop offset=".44" stop-color="#c6d4e1"/><stop offset="1" stop-color="#819ab2"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#9aafc4" stop-opacity=".12"/>
+  </linearGradient>
+ </defs>
+ <style>
+  .body { fill:url(#silver); stroke:url(#rim); stroke-width:.55; stroke-linejoin:round; }
+  .cut { fill:none; stroke:#31465e; stroke-width:2.15; stroke-linecap:round; stroke-linejoin:round; opacity:.78; }
+  .edge { fill:none; stroke:#f8fcff; stroke-width:1.0; stroke-linecap:round; opacity:.5; }
+  .hand { fill:none; stroke:#edf6fc; stroke-width:3.8; stroke-linecap:round; stroke-linejoin:round; }
+  .binding { fill:none; stroke:#e4edf5; stroke-width:4.2; stroke-linecap:round; }
+  .back { fill:#9db2c6; stroke:#d7e4ef; stroke-opacity:.3; }
+ </style>
+ <g class="body">
+ <path d="M21 55V47C13 43 9 35 10 26C11 15 19 8 30 8C42 8 49 15 49 27L55 36C56.2 38 54.5 40 52 40H48V45C48 49 45 52 40 52H34V55Z"/>
+ <path d="M35 19C29 14 19 18 19 26C19 33 27 37 32 32C36 28 33 22 29 23C25 23 24 28 28 29" class="cut"/>
+ <path d="M14 26C15 16 23 11 31 11C38 11 43 14 45 19" class="edge"/>
+ 
+ </g>
+</svg>
