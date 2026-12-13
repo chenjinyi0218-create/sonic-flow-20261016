@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Sonic Flow</title>
   <style>
     @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
@@ -4579,6 +4579,47 @@
 
   </style>
   <link rel="stylesheet" href="assets/selection-layout.css">
+  <style id="ipad-landscape-layout">
+    /* iPad landscape: preserve the desktop art direction with touch-sized controls. */
+    @media (min-width: 768px) and (max-width: 1440px) and (orientation: landscape) {
+      html, body { height: 100%; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+      .app { height: 100dvh; }
+      .screen { padding-left: max(32px, env(safe-area-inset-left)); padding-right: max(32px, env(safe-area-inset-right)); }
+      .logo { left: max(28px, env(safe-area-inset-left)) !important; top: max(24px, env(safe-area-inset-top)) !important; width: 156px !important; min-height: 44px; }
+      .top-actions { right: max(28px, env(safe-area-inset-right)) !important; top: max(24px, env(safe-area-inset-top)) !important; }
+      button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+      .back-btn, .intro-btn, #startBtn, .audio-panel button { min-height: 48px; min-width: 88px; }
+      #home .content { height: 100%; min-height: 0 !important; justify-content: center !important; padding-top: 96px !important; padding-bottom: 40px !important; }
+      #home .hero-logo { max-width: min(70vw, 780px); max-height: 25dvh; object-fit: contain; }
+      #home .home-desc { font-size: 16px; line-height: 1.7; }
+      #scene .content { width: calc(100vw - 80px) !important; height: 100%; min-height: 0 !important; padding-top: 104px !important; padding-bottom: 24px !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch; }
+      #scene .scene-grid { margin-top: clamp(28px, 5dvh, 52px) !important; row-gap: 20px !important; padding-top: 12px; padding-bottom: 24px; }
+      #scene .scene-card { min-height: 132px !important; }
+      #scene .scene-icon, #scene .scene-custom-icon { width: 68px !important; height: 68px !important; }
+      #scene .scene-icon { margin-bottom: 16px !important; }
+      #scene .scene-name { font-size: 16px !important; }
+      #level .content { min-height: 0 !important; height: 100%; padding-top: 104px !important; }
+      .pressure-field, #pressureCanvas { height: 100dvh; min-height: 0; }
+      .pressure-option { min-height: 72px; padding: 12px; }
+      #level .pressure-option-label { font-size: 17px; }
+      #level .pressure-scale { top: clamp(280px, 46dvh, 400px); bottom: auto; width: calc(100vw - 96px); }
+      #level .pressure-option-desc { font-size: 14px; }
+      #level .pressure-icon { width: 92px; height: 96px; }
+      #sound .sound-gate { grid-template-columns: repeat(3, minmax(0, 1fr)); height: 100%; }
+      #sound .sound-category { height: 100dvh; min-height: 0; }
+      #sound .sound-gate-title { top: 108px; font-size: clamp(28px, 3vw, 40px); }
+      #sound .category-name { opacity: 1; transform: none; font-size: 19px; }
+      #sound .category-icon { width: 88px; height: 88px; }
+      #sound-detail .content { width: calc(100vw - 96px) !important; height: 100%; min-height: 0 !important; padding: 112px 0 32px !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch; }
+      #sound-detail .detail-heading { margin-bottom: 24px; }
+      #sound-detail .detail-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      #sound-detail .detail-option { min-height: 112px; padding: 24px !important; font-size: 19px; }
+      .intro-video, #tdParticleVideo { object-fit: contain !important; }
+      .intro-ui { bottom: max(28px, env(safe-area-inset-bottom)); }
+      .generic-center-label, .keyboard-center-label { top: 30px !important; max-width: 56vw; }
+      .generic-meta-row, .keyboard-meta-row { bottom: max(78px, calc(env(safe-area-inset-bottom) + 60px)) !important; }
+    }
+</style>
 </head>
 
 <body class="intro-active">
