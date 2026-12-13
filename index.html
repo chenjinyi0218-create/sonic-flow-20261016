@@ -97,6 +97,10 @@
       filter: drop-shadow(0 0 18px rgba(255,255,255,.18));
     }
 
+    button.logo { padding: 0; border: 0; background: transparent; cursor: pointer; pointer-events: auto; }
+    button.logo:disabled { cursor: default; pointer-events: none; }
+    button.logo:focus-visible { outline: 2px solid #a9d8ff; outline-offset: 8px; }
+
     .logo img {
       width: 100%;
       display: block;
@@ -4597,7 +4601,7 @@
   <canvas id="bgCanvas"></canvas>
   <canvas id="visualCanvas"></canvas>
 
-  <div class="logo"><img src="assets/sflogo.svg" alt="Sonic Flow logo"></div>
+  <button class="logo" id="homeLogo" type="button" aria-label="로고 애니메이션 재생" title="로고 애니메이션 재생"><img src="assets/sflogo.svg" alt="Sonic Flow logo"></button>
 
   <div class="top-actions">
     <button class="back-btn hidden" id="backBtn">이전</button>
@@ -4797,6 +4801,7 @@
 
     const backBtn = document.getElementById("backBtn");
     const startBtn = document.getElementById("startBtn");
+    const homeLogo = document.getElementById("homeLogo");
     const homeBtn = document.getElementById("homeBtn");
     const sceneGrid = document.getElementById("sceneGrid");
     const levelGrid = document.getElementById("levelGrid");
@@ -4835,6 +4840,7 @@
     function goTo(name, push=true){
       if(push && current !== name) history.push(current);
       current = name;
+      if (homeLogo) homeLogo.disabled = name !== "home";
       document.body.classList.toggle("experience-active", name === "experience");
       document.body.classList.toggle("lofi-experience", name === "experience" && appState.sound?.key === "lofi");
       document.body.classList.toggle("rhythmic-experience", name === "experience" && appState.sound?.key === "rhythmic");
@@ -6131,6 +6137,38 @@
       }
     });
     if (introSoundPrompt) introSoundPrompt.addEventListener("click", unlockIntroSound);
+
+
+    // Replay from a user gesture so inline video and audio work on iPad.
+    let logoReplayActive = false;
+    function replayHomeLogo() {
+      if (current !== "home" || !logoIntro || !introVideo ||
+          document.body.classList.contains("intro-active")) return;
+      idleShowcase.stop();
+      clearTimeout(inactivityTimer);
+      introTransitionStarted = false;
+      logoReplayActive = true;
+      introBgmOn = true;
+      introSoundUnlocked = true;
+      logoIntro.classList.remove("is-hidden", "is-transitioning");
+      logoIntro.style.removeProperty("display");
+      document.body.classList.add("intro-active");
+      if (pageBgVideo) pageBgVideo.pause();
+      introVideo.pause();
+      introVideo.currentTime = 0;
+      if (introBgmToggle) {
+        introBgmToggle.textContent = "배경음 켜짐";
+        introBgmToggle.classList.add("is-on");
+      }
+      if (introSoundPrompt) introSoundPrompt.classList.add("hide");
+      startIntroBgm();
+    }
+    if (homeLogo) homeLogo.addEventListener("click", replayHomeLogo);
+    if (introVideo) introVideo.addEventListener("ended", () => {
+      if (!logoReplayActive) return;
+      logoReplayActive = false;
+      closeLogoIntro();
+    });
 
     // Start the exhibition reel immediately, and return to it after inactivity.
     idleShowcase.start();
